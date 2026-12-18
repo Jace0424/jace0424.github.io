@@ -1,2 +1,565 @@
-Hello
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정경수 Jace Jung · Senior Backend & Web Developer</title>
+<meta name="description" content="18년 이상 결제·보험·커머스·자동차 업무 시스템을 설계하고 운영해 온 시니어 웹·백엔드 개발자 정경수(Jace Jung)의 포트폴리오.">
+<meta property="og:title" content="정경수 Jace Jung · Senior Backend & Web Developer">
+<meta property="og:description" content="복잡한 업무를 이해하고, 시스템을 연결하고, 실제로 운영되는 서비스를 만듭니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/400.css">
+<script>
+  (function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})();
+</script>
+<style>
+:root{
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r:18px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#0b0d12; --bg-2:#11141b; --card:rgba(255,255,255,.035); --card-h:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --fg:#eef1f6; --fg-2:#aab3c0; --muted:#6f7886;
+  --a1:#6ea8ff; --a2:#7ee0c3; --glow:rgba(110,168,255,.16);
+}
+[data-theme="light"]{
+  --bg:#fafaf9; --bg-2:#f2f2ef; --card:#ffffff; --card-h:#ffffff;
+  --line:rgba(15,20,30,.08); --line-2:rgba(15,20,30,.16);
+  --fg:#10141b; --fg-2:#454e5b; --muted:#7c8592;
+  --a1:#2f6bff; --a2:#0f9f7a; --glow:rgba(47,107,255,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg);color:var(--fg);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;
+  transition:background .4s,color .4s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--a1);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.grad{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono)}
 
+/* background */
+.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:radial-gradient(var(--line-2) 1px,transparent 1px);background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.bg-glow{position:fixed;z-index:-1;pointer-events:none;width:720px;height:720px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 65%);left:var(--mx,60%);top:var(--my,10%);transform:translate(-50%,-50%);transition:left .6s var(--ease),top .6s var(--ease)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:50;background:linear-gradient(90deg,var(--a1),var(--a2))}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;
+  padding:6px 6px 6px 18px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+nav .logo{font-weight:700;font-size:14px;margin-right:10px;letter-spacing:-.01em}
+nav .logo b{color:var(--a1)}
+nav .links{display:flex;gap:2px}
+nav .links a{font-size:13.5px;color:var(--fg-2);padding:7px 13px;border-radius:999px;transition:.2s}
+nav .links a:hover,nav .links a.on{color:var(--fg);background:var(--card-h)}
+.theme{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:.2s}
+.theme:hover{border-color:var(--line-2)}
+.theme svg{width:16px;height:16px}
+[data-theme="dark"] .i-sun{display:none}[data-theme="light"] .i-moon{display:none}
+
+/* hero */
+.hero{min-height:min(100vh,900px);display:flex;align-items:center;padding:120px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--fg-2);padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a2);position:relative}
+.dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--a2);animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px}
+.hero h1 .en{display:block;font-size:.42em;font-weight:500;letter-spacing:-.01em;color:var(--muted);margin-top:14px}
+.typer{font-size:clamp(18px,2.1vw,22px);color:var(--fg-2);min-height:1.6em}
+.typer b{color:var(--fg);font-weight:600}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--a1);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{margin-top:22px;color:var(--fg-2);font-size:16.5px;max-width:560px}
+.cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .2s var(--ease),box-shadow .2s,background .2s;border:1px solid var(--line)}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px var(--a1)}
+.btn.sec:hover{background:var(--card-h);transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+
+/* code window */
+.code{border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--bg-2) 85%,transparent);backdrop-filter:blur(8px);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.5),inset 0 1px 0 var(--line);overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s var(--ease)}
+.code:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+.code .bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.code .bar i{width:11px;height:11px;border-radius:50%;background:var(--line-2)}
+.code .bar i:nth-child(1){background:#ff5f57}.code .bar i:nth-child(2){background:#febc2e}.code .bar i:nth-child(3){background:#28c840}
+.code .bar span{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.code pre{font-family:var(--mono);font-size:13px;line-height:1.85;padding:18px 20px 22px;color:var(--fg-2);overflow-x:auto}
+.c-k{color:#c792ea}.c-s{color:var(--a2)}.c-n{color:#f78c6c}.c-v{color:var(--a1)}.c-c{color:var(--muted);font-style:italic}
+[data-theme="light"] .c-k{color:#8b3fd1}[data-theme="light"] .c-n{color:#c4501f}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-20px}
+.stat{padding:22px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.stat .n{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat .n small{font-size:16px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.stat .l{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* sections */
+section{padding:130px 0 0}
+.head{margin-bottom:44px;max-width:680px}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--a1);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--a1)}
+.head h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.035em;line-height:1.2;margin-top:14px;font-weight:750}
+.head p{color:var(--fg-2);margin-top:12px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{position:relative;grid-column:span 2;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;isolation:isolate;transition:border-color .3s,transform .3s var(--ease)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 60%)}
+.tile:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.tile:hover::before{opacity:1}
+.tile.wide{grid-column:span 4}.tile.half{grid-column:span 3}
+.tile .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg-2);margin-bottom:22px}
+.tile .ic svg{width:19px;height:19px;stroke:var(--a1)}
+.tile h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.tile p{color:var(--fg-2);font-size:14.5px}
+.tile.hl{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 14%,var(--card)),var(--card) 60%)}
+.tile.hl p{font-size:17px;color:var(--fg);line-height:1.7}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.flow span{font-family:var(--mono);font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2);color:var(--fg-2)}
+.flow em{font-style:normal;color:var(--muted);font-size:12px}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:20px}
+.tablist{display:flex;flex-direction:column;gap:4px;position:relative}
+.tab{text-align:left;padding:16px 18px;border-radius:14px;border:1px solid transparent;transition:.25s;display:flex;gap:14px;align-items:flex-start}
+.tab .no{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+.tab .t{font-weight:600;font-size:15.5px;letter-spacing:-.01em;color:var(--fg-2)}
+.tab .s{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.tab:hover .t{color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--line)}
+.tab[aria-selected="true"] .t{color:var(--fg)}
+.tab[aria-selected="true"] .no{color:var(--a1)}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:32px 34px;min-height:100%}
+.panel[hidden]{display:none}
+.panel.show{animation:fadeUp .45s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.panel h3{font-size:22px;letter-spacing:-.02em}
+.panel .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.pill{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--fg-2);white-space:nowrap}
+.pill.live{color:var(--a2);border-color:color-mix(in srgb,var(--a2) 40%,transparent);background:color-mix(in srgb,var(--a2) 10%,transparent)}
+.panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.panel li{font-size:14.5px;color:var(--fg-2);display:flex;gap:10px}
+.panel li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:5px;border:1px solid var(--line-2);
+  background:var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236ea8ff' stroke-width='2'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.stack span{font-family:var(--mono);font-size:12px;padding:4px 9px;border-radius:7px;background:var(--bg-2);border:1px solid var(--line);color:var(--fg-2)}
+
+/* timeline */
+.tl{position:relative;padding-left:36px}
+.tl::before,.tl .fill{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl .fill{background:linear-gradient(var(--a1),var(--a2));bottom:auto;height:0;transition:height .15s linear}
+.ti{position:relative;display:grid;grid-template-columns:180px 1fr;gap:24px;padding:18px 0}
+.ti::before{content:"";position:absolute;left:-34px;top:25px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:.3s}
+.ti.on::before{border-color:var(--a1);background:var(--a1);box-shadow:0 0 0 5px var(--glow)}
+.ti .d{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:2px}
+.ti .co{font-weight:650;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ti .ds{color:var(--fg-2);font-size:14.5px;margin-top:3px}
+.ti:first-child .d{color:var(--a2)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.f{font-size:13.5px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);color:var(--fg-2);transition:.2s}
+.f:hover{color:var(--fg);border-color:var(--line-2)}
+.f.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pj{position:relative;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:opacity .35s,transform .35s var(--ease),border-color .3s;overflow:hidden;isolation:isolate}
+.pj::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 60%)}
+.pj:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.pj:hover::before{opacity:1}
+.pj.hide{display:none}
+.pj .cat{font-family:var(--mono);font-size:11.5px;color:var(--a1);letter-spacing:.02em}
+.pj h3{font-size:17px;letter-spacing:-.015em;margin:10px 0 6px}
+.pj p{font-size:14px;color:var(--fg-2)}
+
+/* skills */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:36px;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:scroll 40s linear infinite}
+.track span{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--muted);white-space:nowrap}
+.track span:nth-child(3n+1){color:var(--fg)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sk{padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.sk h4{font-size:13px;color:var(--muted);font-weight:500;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--fg-2);background:var(--bg-2)}
+.chip.m{color:var(--fg);border-color:color-mix(in srgb,var(--a1) 45%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+
+/* roles */
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.role{padding:14px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;transition:.25s}
+.role:hover{border-color:var(--a1);transform:translateY(-2px)}
+.role:first-child{background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+
+/* contact */
+.contact{margin-top:140px;padding:0 0 40px}
+.cbox{position:relative;border:1px solid var(--line);border-radius:28px;padding:72px 56px;overflow:hidden;isolation:isolate;text-align:center;background:var(--card)}
+.cbox::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 180deg,transparent,var(--glow),transparent 40%,var(--glow),transparent 70%);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cbox h2{font-size:clamp(28px,4.2vw,46px);letter-spacing:-.04em;line-height:1.2;font-weight:800}
+.cbox p{color:var(--fg-2);margin:18px auto 0;max-width:520px}
+.cbox .cta{justify-content:center}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:36px 0 44px;font-size:13px;color:var(--muted)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none} html{scroll-behavior:auto}
+}
+
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .code{transform:none}
+  .stats{grid-template-columns:1fr 1fr;margin-top:0}
+  .tile,.tile.half{grid-column:span 3}.tile.wide{grid-column:span 6}
+  .tabs{grid-template-columns:1fr}
+  .tablist{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px}
+  .tab{flex:none;padding:10px 14px}.tab .s{display:none}
+  .projects{grid-template-columns:1fr 1fr}
+  nav .links{display:none}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .hero{padding-top:110px;min-height:0}
+  .code pre{font-size:11.5px;padding:16px}
+  .tile,.tile.half,.tile.wide{grid-column:span 6}
+  .panel{padding:24px 22px}.panel ul{grid-template-columns:1fr}
+  .ti{grid-template-columns:1fr;gap:2px}
+  .projects,.skills{grid-template-columns:1fr}
+  .cbox{padding:52px 24px}
+  .stat .n{font-size:32px}
+  section{padding-top:100px}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow" id="glow"></div>
+<div class="progress" id="progress"></div>
+
+<nav>
+  <a href="#top" class="logo">Jace<b>.</b></a>
+  <div class="links">
+    <a href="#about">강점</a><a href="#now">현재</a><a href="#career">경력</a><a href="#projects">프로젝트</a><a href="#skills">기술</a>
+  </div>
+  <button class="theme" id="theme" aria-label="테마 전환">
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="badge rv"><span class="dot"></span>자동차 업무 플랫폼 개발 중</div>
+      <h1 class="rv">정경수<span class="en">Jace Jung — Senior Web &amp; Backend Developer</span></h1>
+      <div class="typer rv" aria-live="polite"><span id="typed">결제·보험 시스템을 만듭니다</span><span class="caret"></span></div>
+      <p class="lead rv">2006년부터 18년 이상, 결제·보험·커머스·콘텐츠·자동차 업무 시스템을 설계하고 운영해 왔습니다. 요구사항 분석부터 <b>DB·API 설계, ERP 연동, 화면 개발, 서버 운영</b>까지 서비스의 처음과 끝을 직접 다룹니다.</p>
+      <div class="cta rv">
+        <a class="btn pri" href="#projects">프로젝트 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn sec" href="https://github.com/Jace0424" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub</a>
+      </div>
+    </div>
+    <div class="code rv" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>Developer.php</span></div>
+<pre><span class="c-k">final class</span> <span class="c-v">JaceJung</span> <span class="c-k">extends</span> Developer
+{
+    <span class="c-k">public</span> <span class="c-v">$since</span>   = <span class="c-n">2006</span>;
+    <span class="c-k">public</span> <span class="c-v">$role</span>    = <span class="c-s">'Senior Backend'</span>;
+    <span class="c-k">public</span> <span class="c-v">$stack</span>   = [
+        <span class="c-s">'PHP 8.4'</span>, <span class="c-s">'CodeIgniter 4'</span>,
+        <span class="c-s">'Laravel'</span>, <span class="c-s">'Spring Boot'</span>,
+        <span class="c-s">'React'</span>, <span class="c-s">'MariaDB'</span>,
+    ];
+    <span class="c-k">public</span> <span class="c-v">$domains</span> = [
+        <span class="c-s">'결제'</span>, <span class="c-s">'보험'</span>, <span class="c-s">'ERP'</span>, <span class="c-s">'자동차'</span>,
+    ];
+
+    <span class="c-c">// 업무를 이해하고 → 연결하고 → 운영합니다</span>
+    <span class="c-k">public function</span> <span class="c-v">build</span>(): <span class="c-v">Service</span>
+    {
+        <span class="c-k">return</span> <span class="c-v">$this</span>-&gt;analyze()-&gt;design()
+                    -&gt;integrate()-&gt;operate();
+    }
+}</pre>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat rv"><div class="n"><span data-count="18">0</span><small>년+</small></div><div class="l">실무 경력</div></div>
+    <div class="stat rv"><div class="n"><span data-count="11">0</span><small>곳</small></div><div class="l">거쳐 온 회사·서비스</div></div>
+    <div class="stat rv"><div class="n"><span data-count="5">0</span><small>개</small></div><div class="l">업무 도메인</div></div>
+    <div class="stat rv"><div class="n"><span data-count="2006">0</span></div><div class="l">개발 시작</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">01 · STRENGTHS</div><h2>기능을 넘어,<br><span class="grad">운영되는 시스템</span>을 만듭니다.</h2></div>
+    <div class="bento">
+      <div class="tile wide hl rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <p>단순 기능 개발보다, 복잡한 업무 규칙을 이해하고 외부 시스템 및 데이터와 연결해 <b>실제 운영 가능한 서비스</b>를 구축하는 것이 가장 큰 강점입니다.</p>
+        <div class="flow"><span>요구사항 분석</span><em>→</em><span>DB·API 설계</span><em>→</em><span>개발</span><em>→</em><span>연동</span><em>→</em><span>운영·장애 대응</span></div>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+        <h3>결제·금융·보험</h3><p>데이터 정합성과 안정성이 가장 중요한 업무 시스템</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>백엔드 개발</h3><p>장기간 축적된 PHP 서비스 개발과 Java Spring Boot 경험</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h4a4 4 0 0 1 4 4v5"/></svg></div>
+        <h3>시스템 통합</h3><p>금융사·공공기관·외부 플랫폼과의 REST API·JSON 연동</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></div>
+        <h3>레거시 현대화</h3><p>업무 연속성을 지키며 새로운 기술과 구조로 전환</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+        <h3>신규 서비스 설계</h3><p>업무 분석부터 DB·API·권한 구조와 개발환경 구성까지 직접 수행</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>운영 안정성</h3><p>실제 운영환경의 장애 원인 분석과 서비스 안정화 경험</p>
+      </div>
+      <div class="tile rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+        <h3>ERP·물류 연동</h3><p>주문·상품·재고 데이터를 ERP와 연계하고, 물류센터와 출고·배송 단계별로 연동</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">02 · NOW</div><h2>지금 하고 있는 일</h2><p>자동차 성능점검 기관 · 2025.06 ~ 현재</p></div>
+    <div class="tabs rv">
+      <div class="tablist" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1"><span class="no">01</span><span class="t">성능점검 전산 리뉴얼<span class="s">레거시 → CI4 + React</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2"><span class="no">02</span><span class="t">신규 진단 플랫폼<span class="s">서비스 설계부터 구축까지</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3"><span class="no">03</span><span class="t">금융·보험료 결제<span class="s">가상계좌 API · 자동화</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4"><span class="no">04</span><span class="t">외부 기관 연동<span class="s">공공·금융·자동차 플랫폼</span></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p5"><span class="no">05</span><span class="t">서버·서비스 운영<span class="s">Linux · Nginx · HA</span></span></button>
+      </div>
+      <div>
+        <div class="panel show" id="p1" role="tabpanel">
+          <div class="ph"><div><h3>자동차 성능점검 전산 리뉴얼</h3><div class="meta">순수 PHP 레거시 시스템을 CodeIgniter 4 + React 구조로 현대화</div></div><span class="pill live">운영 중</span></div>
+          <ul><li>기존 순수 PHP 기반 레거시 시스템 분석</li><li>CodeIgniter 4 기반 시스템 현대화</li><li>React 기반 사용자 인터페이스 개발</li><li>REST API 기반 프론트·백엔드 연동</li><li>성능점검 등록 및 조회 시스템 개발</li><li>재점검·재검정·반환 프로세스 개선</li><li>사용자 등급별 권한 및 조회 범위 관리</li><li>성능점검기록부·보험안내서·거래명세서 출력</li><li>기존 시스템과의 업무·데이터 호환성 유지</li></ul>
+          <div class="stack"><span>PHP</span><span>CodeIgniter 4</span><span>React</span><span>REST API</span><span>MariaDB</span></div>
+        </div>
+        <div class="panel" id="p2" role="tabpanel" hidden>
+          <div class="ph"><div><h3>신규 자동차 진단 플랫폼 구축</h3><div class="meta">기존 법정 성능점검 전산과 분리된 신규 서비스 설계</div></div><span class="pill">개발·검증 진행 중</span></div>
+          <ul><li>개인성능 및 개인재확인 서비스 개발</li><li>업무 프로세스 및 데이터베이스 설계</li><li>성능관리번호 발급 체계 설계</li><li>법인·점검장·점검원 조직 및 권한 관리</li><li>REST API 기반 서비스 아키텍처 설계</li><li>Controller·Service·Repository 구조 적용</li><li>PHP 8.4 · CodeIgniter 4 · React 개발환경 구성</li><li>기존 HA 서버 환경 기반 운영환경 구성</li></ul>
+          <div class="stack"><span>PHP 8.4</span><span>CodeIgniter 4</span><span>React</span><span>Layered Architecture</span><span>HA</span></div>
+        </div>
+        <div class="panel" id="p3" role="tabpanel" hidden>
+          <div class="ph"><div><h3>금융 및 보험료 결제 시스템</h3><div class="meta">돈이 오가는 흐름의 정합성과 자동화</div></div><span class="pill live">운영 중</span></div>
+          <ul><li>외부 금융사 가상계좌 API 연동</li><li>가상계좌 발급·입금·취소·환불 처리</li><li>보험료 및 주문 상태 관리</li><li>미납 보험료 안내 자동화</li><li>결제 데이터 정합성 및 중복 처리 방지</li><li>배치 프로그램 및 Cron 자동화</li><li>카카오 알림톡 발송 및 이력 관리</li><li>결제 관련 관리자 기능 개발</li></ul>
+          <div class="stack"><span>금융 API</span><span>Batch</span><span>Cron</span><span>알림톡</span></div>
+        </div>
+        <div class="panel" id="p4" role="tabpanel" hidden>
+          <div class="ph"><div><h3>외부 기관 및 플랫폼 연동</h3><div class="meta">공공 데이터, 금융, 자동차 업무 플랫폼을 하나로</div></div><span class="pill live">운영 중</span></div>
+          <ul><li>국토교통부 자동차 제원 데이터 연동</li><li>외부 자동차 업무 플랫폼 API 연동</li><li>차량 정보 및 성능점검 데이터 연계</li><li>금융 및 보험 관련 외부 API 연동</li><li>API 오류 및 예외 처리</li></ul>
+          <div class="stack"><span>REST API</span><span>JSON</span><span>Error Handling</span></div>
+        </div>
+        <div class="panel" id="p5" role="tabpanel" hidden>
+          <div class="ph"><div><h3>서버 및 서비스 운영</h3><div class="meta">개발한 것을 직접 운영하고 안정화합니다</div></div><span class="pill live">운영 중</span></div>
+          <ul><li>Ubuntu Linux 서버 운영</li><li>Nginx 및 PHP-FPM 환경 구성</li><li>PHP 8.2·8.4 병행 운영환경 구성</li><li>MariaDB 운영 및 쿼리 분석</li><li>SSL/TLS 인증서 관리</li><li>DNS 및 도메인 서비스 구성</li><li>Active-Standby HA 환경 연계</li><li>장애 원인 분석 및 서비스 안정화</li><li>시스템 로그 및 배치 작업 관리</li></ul>
+          <div class="stack"><span>Ubuntu</span><span>Nginx</span><span>PHP-FPM</span><span>MariaDB</span><span>SSL/TLS</span><span>HA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">03 · CAREER</div><h2>2006년부터 이어 온 길</h2></div>
+    <div class="tl" id="tl"><div class="fill" id="tlfill"></div>
+      <div class="ti rv"><div class="d">2025.06 — 현재</div><div><div class="co">자동차 성능점검 기관 <span class="pill live">재직 중</span></div><div class="ds">자동차 성능점검 전산 리뉴얼, 신규 진단 플랫폼, 금융 API, 서비스 운영</div></div></div>
+      <div class="ti rv"><div class="d">2024.11 — 2025.02</div><div><div class="co">스트리밍 서비스 기업</div><div class="ds">스트리밍 서비스 리뉴얼, CMS 개발 및 레거시 개선</div></div></div>
+      <div class="ti rv"><div class="d">2023.05 — 2024.10</div><div><div class="co">프리랜서</div><div class="ds">쇼핑몰 PHP 마이그레이션, 예약 시스템 개선</div></div></div>
+      <div class="ti rv"><div class="d">2019.06 — 2023.03</div><div><div class="co">카카오페이 자회사</div><div class="ds">보험 가입 및 결제 시스템, 카카오페이 연동, Java/PHP 백엔드</div></div></div>
+      <div class="ti rv"><div class="d">2018.11 — 2019.06</div><div><div class="co">다국어 뉴스 플랫폼</div><div class="ds">5개 언어 뉴스 서비스, CMS, 외부 API, React</div></div></div>
+      <div class="ti rv"><div class="d">2017.03 — 2018.09</div><div><div class="co">O2O 커머스</div><div class="ds">쇼핑몰, ERP, 주문·재고·물류·배송 시스템 연동</div></div></div>
+      <div class="ti rv"><div class="d">2015.03 — 2017.02</div><div><div class="co">이미지 기반 웹서비스</div><div class="ds">이미지 기반 상품 검색 및 상품정보 연동</div></div></div>
+      <div class="ti rv"><div class="d">2012.11 — 2013.09</div><div><div class="co">영화 콘텐츠 서비스</div><div class="ds">콘텐츠 웹서비스 및 CMS 개발</div></div></div>
+      <div class="ti rv"><div class="d">2008.04 — 2012.10</div><div><div class="co">통합 과금 플랫폼</div><div class="ds">웹개발팀 팀장, 통합 과금 시스템, 정기결제 및 PG 연동</div></div></div>
+      <div class="ti rv"><div class="d">2006.11 — 2008.04</div><div><div class="co">모바일 콘텐츠 서비스</div><div class="ds">이동통신사 WAP 및 유료 콘텐츠 개발</div></div></div>
+      <div class="ti rv"><div class="d">2006.02 — 2006.11</div><div><div class="co">초기 웹서비스</div><div class="ds">ASP, VB, WAP, 무료통화 충전 서비스</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">04 · PROJECTS</div><h2>돈과 데이터가<br>정확해야 하는 곳에서.</h2></div>
+    <div class="filters rv" id="filters">
+      <button class="f on" data-f="all">전체</button><button class="f" data-f="pay">결제·보험</button><button class="f" data-f="com">커머스·연동</button><button class="f" data-f="con">콘텐츠</button><button class="f" data-f="mod">레거시·업무</button>
+    </div>
+    <div class="projects" id="plist">
+      <div class="pj rv" data-c="pay"><div class="cat">PAYMENT · INSURANCE</div><h3>카카오페이 보험 서비스</h3><p>보험 가입·결제·계약 확인, 카카오페이 앱 연동</p></div>
+      <div class="pj rv" data-c="pay"><div class="cat">INSURANCE</div><h3>보험상품 개발</h3><p>반려견보험, 운전자보험, 해외여행자보험</p></div>
+      <div class="pj rv" data-c="pay"><div class="cat">PAYMENT</div><h3>PG 결제 시스템</h3><p>국내 주요 PG사 연동, 결제모듈 교체</p></div>
+      <div class="pj rv" data-c="pay"><div class="cat">BILLING</div><h3>통합 과금 시스템</h3><p>통합 회원 관리, 정액제 자동결제, 웹게임 결제</p></div>
+      <div class="pj rv" data-c="com"><div class="cat">COMMERCE · ERP</div><h3>커머스 ERP 연동</h3><p>주문·상품·재고 데이터 및 외부 ERP 연계</p></div>
+      <div class="pj rv" data-c="com"><div class="cat">LOGISTICS</div><h3>스마트물류센터 연동</h3><p>주문·출고·배송 단계별 데이터 연동</p></div>
+      <div class="pj rv" data-c="mod"><div class="cat">MODERNIZATION</div><h3>PHP 마이그레이션</h3><p>PHP 5.x 기반 쇼핑몰을 PHP 8.1 환경으로 전환</p></div>
+      <div class="pj rv" data-c="mod"><div class="cat">BUSINESS SYSTEM</div><h3>예약 관리 시스템</h3><p>예약 업무 개선, 중복 및 누락 방지</p></div>
+      <div class="pj rv" data-c="con"><div class="cat">CONTENT · GLOBAL</div><h3>다국어 뉴스 플랫폼</h3><p>5개 언어 지원, CMS, 외부 API 및 React</p></div>
+      <div class="pj rv" data-c="con"><div class="cat">STREAMING</div><h3>스트리밍 서비스</h3><p>사용자 UI 리뉴얼, 콘텐츠 관리 기능 개발</p></div>
+      <div class="pj rv" data-c="con"><div class="cat">MOBILE</div><h3>모바일 콘텐츠</h3><p>이동통신사 WAP 기반 콘텐츠 및 유료 서비스</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">05 · STACK</div><h2>기술 스택</h2><p>강조 표시한 것이 주력 기술입니다.</p></div>
+  </div>
+  <div class="marquee rv" aria-hidden="true"><div class="track" id="track">
+    <span>PHP</span><span>CodeIgniter</span><span>Laravel</span><span>React</span><span>Spring Boot</span><span>MariaDB</span><span>MySQL</span><span>Redis</span><span>Nginx</span><span>REST API</span><span>JSON</span><span>jQuery</span><span>Ajax</span><span>ERP</span><span>Ubuntu</span><span>Jenkins</span>
+  </div></div>
+  <div class="wrap">
+    <div class="skills">
+      <div class="sk rv"><h4>Languages</h4><div class="chips"><span class="chip m">PHP</span><span class="chip m">JavaScript</span><span class="chip m">SQL</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">ASP</span><span class="chip">VB</span></div></div>
+      <div class="sk rv"><h4>Frameworks</h4><div class="chips"><span class="chip m">CodeIgniter 3/4</span><span class="chip m">Laravel</span><span class="chip">Spring Boot</span></div></div>
+      <div class="sk rv"><h4>Frontend</h4><div class="chips"><span class="chip m">React</span><span class="chip m">JavaScript</span><span class="chip m">jQuery</span><span class="chip m">Ajax</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+      <div class="sk rv"><h4>Database · Cache</h4><div class="chips"><span class="chip m">MySQL</span><span class="chip m">MariaDB</span><span class="chip">Oracle</span><span class="chip">MSSQL</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span></div></div>
+      <div class="sk rv"><h4>Integration</h4><div class="chips"><span class="chip m">REST API</span><span class="chip m">JSON</span><span class="chip m">PG</span><span class="chip m">금융 API</span><span class="chip m">ERP</span></div></div>
+      <div class="sk rv"><h4>Server · Ops</h4><div class="chips"><span class="chip">Linux</span><span class="chip">Ubuntu</span><span class="chip">Apache</span><span class="chip">Nginx</span><span class="chip">PHP-FPM</span><span class="chip">Cron</span><span class="chip">SSL/TLS</span><span class="chip">HA</span></div></div>
+      <div class="sk rv"><h4>VCS · Build</h4><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">SVN</span><span class="chip">Jenkins</span><span class="chip">Gradle</span></div></div>
+      <div class="sk rv"><h4>Collaboration</h4><div class="chips"><span class="chip">Jira</span><span class="chip">Notion</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <div class="head rv"><div class="kicker">06 · FIT</div><h2>이런 역할에 잘 맞습니다</h2></div>
+    <div class="roles rv">
+      <span class="role">시니어 백엔드 개발자</span><span class="role">시니어 PHP 개발자</span><span class="role">백엔드 중심 풀스택</span>
+      <span class="role">레거시 시스템 현대화</span><span class="role">금융·결제·보험 시스템</span><span class="role">비즈니스 시스템 · 기술 리드</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div class="kicker" style="justify-content:center">07 · CONTACT</div>
+      <h2 style="margin-top:16px">안정적으로 운영될 시스템,<br><span class="grad">함께 만들어요.</span></h2>
+      <p>업무 분석부터 설계, 개발, 운영과 장애 대응까지 한 사람의 시야로 연결합니다.</p>
+      <div class="cta">
+        <!-- 이메일을 공개하려면 아래 줄의 주석을 풀고 주소를 넣으세요 -->
+        <!-- <a class="btn pri" href="mailto:you@example.com">이메일 보내기</a> -->
+        <a class="btn pri" href="https://github.com/Jace0424" target="_blank" rel="noopener">GitHub @Jace0424
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <footer><span>© <span id="yr">2026</span> 정경수 Jace Jung</span><span class="mono">Built with HTML · CSS · Vanilla JS</span></footer>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#yr').textContent = new Date().getFullYear();
+
+  // theme
+  $('#theme').addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t; localStorage.setItem('theme', t);
+  });
+
+  // reveal + counters
+  const countUp = el => {
+    const end = +el.dataset.count, start = end > 100 ? end - 40 : 0, t0 = performance.now(), dur = 1200;
+    const step = now => { const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * e); if (p < 1) requestAnimationFrame(step); };
+    reduce ? el.textContent = end : requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); $$('[data-count]', e.target).forEach(countUp); io.unobserve(e.target);
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach((el, i) => { el.style.transitionDelay = (el.parentElement.children.length > 3 ? (i % 4) * 60 : 0) + 'ms'; io.observe(el); });
+
+  // typing
+  const words = ['결제·보험 시스템을 만듭니다', '레거시를 현대화합니다', '외부 시스템을 연결합니다', 'ERP·물류 시스템을 잇습니다', 'React로 화면도 만듭니다', '서비스를 안정적으로 운영합니다'];
+  const typed = $('#typed');
+  if (!reduce) { let w = 0, c = words[0].length, del = true;
+    const tick = () => { const word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (del) { c--; if (c < 0) { del = false; w = (w + 1) % words.length; c = 0; } }
+      else { c++; if (c > words[w].length) { del = true; return setTimeout(tick, 1800); } }
+      setTimeout(tick, del ? 35 : 75); };
+    setTimeout(tick, 2200); }
+
+  // glow + spotlight
+  const glow = $('#glow');
+  addEventListener('pointermove', e => { glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); }, { passive: true });
+  $$('.tile,.pj').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(); el.style.setProperty('--x', e.clientX - r.left + 'px'); el.style.setProperty('--y', e.clientY - r.top + 'px');
+  }));
+
+  // scroll: progress, nav active, timeline
+  const prog = $('#progress'), tl = $('#tl'), fill = $('#tlfill'), items = $$('.ti'), links = $$('nav .links a');
+  const secs = links.map(a => $(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
+    const r = tl.getBoundingClientRect(), mid = innerHeight * .6;
+    const p = Math.max(0, Math.min(1, (mid - r.top) / r.height)); fill.style.height = p * (r.height - 12) + 'px';
+    items.forEach(it => it.classList.toggle('on', it.getBoundingClientRect().top + 20 < mid));
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // tabs
+  const tabs = $$('.tab');
+  const select = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on);
+      const p = $('#' + x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('show', on); }); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); } }); });
+
+  // project filter
+  $('#filters').addEventListener('click', e => { const b = e.target.closest('.f'); if (!b) return;
+    $$('.f').forEach(x => x.classList.toggle('on', x === b)); const f = b.dataset.f;
+    $$('.pj').forEach(p => { const show = f === 'all' || p.dataset.c === f; p.classList.toggle('hide', !show);
+      if (show && !reduce) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.8,.2,1)' }); }); });
+
+  // marquee: duplicate for seamless loop
+  const track = $('#track'); track.innerHTML += track.innerHTML;
+})();
+</script>
+</body>
+</html>
